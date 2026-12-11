@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sido-bot"
+version = "0.1.0"
+description = "README audit bot for GitHub org team repos"
+requires-python = ">=3.10"
+dependencies = [
+    "httpx>=0.27",
+    "PyJWT[crypto]>=2.8",      # GitHub App JWT (RS256)
+    "pydantic-settings>=2.2",  # Config & .env validation
+    "pyyaml>=6.0",             # members.yaml
+    "litellm>=1.40",           # LLM abstraction (Ollama ↔ OpenAI)
+    "apscheduler>=3.10",       # Cron scheduler
+    "aiosmtplib>=3.0",         # Async email sending
+    "jinja2>=3.1",             # Email & prompt templates
+    "structlog>=24.1",         # Structured logging
+    "psycopg[binary]>=3.2",    # PostgreSQL (state/)
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "pytest-mock>=3.12",
+    "ruff>=0.4",
+    "mypy>=1.10",
+    "types-PyYAML>=6.0",
+]
+
+[project.scripts]
+sido-bot = "sido_bot.main:main"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+explicit_package_bases = true
+plugins = ["pydantic.mypy"]
